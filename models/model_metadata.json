@@ -1,0 +1,171 @@
+{
+  "project_title": "CKD Risk Screener",
+  "dataset": {
+    "name": "Chronic Kidney Disease",
+    "source": "UCI Machine Learning Repository",
+    "uci_id": 336,
+    "doi": "10.24432/C5G020",
+    "url": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease",
+    "origin": "Apollo Hospitals, Karaikudi, Tamil Nadu, India (single hospital, 2015; n=400)"
+  },
+  "random_state": 42,
+  "thresholds": {
+    "low_max": 0.35,
+    "high_min": 0.65
+  },
+  "simple_model": {
+    "algorithm": "Random Forest",
+    "features": [
+      "age",
+      "bp",
+      "al",
+      "su",
+      "bgr",
+      "htn",
+      "dm"
+    ],
+    "numeric_features": [
+      "age",
+      "bp",
+      "al",
+      "su",
+      "bgr"
+    ],
+    "categorical_features": [
+      "htn",
+      "dm"
+    ],
+    "artifact": "ckd_simple_pipeline.joblib",
+    "test_metrics_at_0_5": {
+      "recall": {
+        "point": 0.92,
+        "ci_low": 0.8333333333333334,
+        "ci_high": 0.9814814814814815
+      },
+      "specificity": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "precision": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "point": 0.9583333333333334,
+        "ci_low": 0.9090909090909091,
+        "ci_high": 0.9906542056074766
+      },
+      "roc_auc": {
+        "point": 0.9753333333333333,
+        "ci_low": 0.9344729344729346,
+        "ci_high": 1.0
+      },
+      "brier": {
+        "point": 0.041907585133021494,
+        "ci_low": 0.01358685491930546,
+        "ci_high": 0.08033897240261431
+      }
+    },
+    "min_inputs_required": 4
+  },
+  "full_model": {
+    "algorithm": "Logistic Regression",
+    "features": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "pcv",
+      "wbcc",
+      "rbcc",
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ],
+    "numeric_features": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "pcv",
+      "wbcc",
+      "rbcc"
+    ],
+    "categorical_features": [
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ],
+    "artifact": "ckd_full_pipeline.joblib",
+    "test_metrics_at_0_5": {
+      "recall": {
+        "point": 0.98,
+        "ci_low": 0.9333333333333333,
+        "ci_high": 1.0
+      },
+      "specificity": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "precision": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "f1": {
+        "point": 0.98989898989899,
+        "ci_low": 0.9655172413793104,
+        "ci_high": 1.0
+      },
+      "roc_auc": {
+        "point": 1.0,
+        "ci_low": 0.9999999999999999,
+        "ci_high": 1.0
+      },
+      "brier": {
+        "point": 0.010461399016453054,
+        "ci_low": 0.0019902687757300213,
+        "ci_high": 0.021961814459729292
+      }
+    },
+    "min_inputs_required": 8
+  },
+  "versions": {
+    "sklearn": "1.10.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

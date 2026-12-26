@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter & Tests
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets (never commit!)
+.env
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Local SQLite database (never commit user accounts/history)
+data/*.sqlite
+data/*.sqlite3
+data/*.db
+
+# Word temp files & personal study guides
+~$*.docx
+*.docx
+
+# Temporary
+*.log
