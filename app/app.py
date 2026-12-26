@@ -617,17 +617,28 @@ def render_new_screening(user, metadata, simple_pipe, full_pipe):
     samples = get_cached_samples()
     tb1, tb2, tb3, tb4 = st.columns([1.15, 1.15, 1.15, 1.4])
     with tb1:
-        if "high_risk" in samples and st.button("Load High-Risk Sample", use_container_width=True):
-            _apply_sample_to_state(samples["high_risk"], ml_service.FULL_FEATURES)
-            st.rerun()
+        if "high_risk" in samples:
+            st.button(
+                "Load High-Risk Sample",
+                use_container_width=True,
+                on_click=_apply_sample_to_state,
+                args=(samples["high_risk"], ml_service.FULL_FEATURES),
+            )
     with tb2:
-        if "low_risk" in samples and st.button("Load Low-Risk Sample", use_container_width=True):
-            _apply_sample_to_state(samples["low_risk"], ml_service.FULL_FEATURES)
-            st.rerun()
+        if "low_risk" in samples:
+            st.button(
+                "Load Low-Risk Sample",
+                use_container_width=True,
+                on_click=_apply_sample_to_state,
+                args=(samples["low_risk"], ml_service.FULL_FEATURES),
+            )
     with tb3:
-        if st.button("Load Incomplete Sample", use_container_width=True):
-            _apply_sample_to_state(samples["incomplete"], ml_service.FULL_FEATURES)
-            st.rerun()
+        st.button(
+            "Load Incomplete Sample",
+            use_container_width=True,
+            on_click=_apply_sample_to_state,
+            args=(samples["incomplete"], ml_service.FULL_FEATURES),
+        )
     with tb4:
         with st.expander("🔄 Glucose converter (mmol/L → mg/dL)"):
             mmol = st.number_input("Blood glucose (mmol/L)", min_value=1.0, max_value=40.0, value=6.1, step=0.1)
@@ -714,9 +725,12 @@ def render_new_screening(user, metadata, simple_pipe, full_pipe):
         with btn_run:
             run_clicked = st.button("🔍 Run Risk Screening", type="primary", use_container_width=True)
         with btn_clear:
-            if st.button("Clear Form", use_container_width=True):
-                _clear_form_state(ml_service.FULL_FEATURES)
-                st.rerun()
+            st.button(
+                "Clear Form",
+                use_container_width=True,
+                on_click=_clear_form_state,
+                args=(ml_service.FULL_FEATURES,),
+            )
 
         st.markdown("</div>", unsafe_allow_html=True)
 
